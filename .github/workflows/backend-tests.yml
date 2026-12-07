@@ -18,7 +18,7 @@ jobs:
         uses: docker/setup-buildx-action@v4
       -
         name: Install libreoffice
-        uses: awalsh128/cache-apt-pkgs-action@v2.0.0
+        uses: awalsh128/cache-apt-pkgs-action@v2.0.1
         with:
           packages: libreoffice
           version: 1.0
