@@ -1,7 +1,7 @@
 let isResizing = false,
   lastY = 0;
 
-export function windowResized() {
+function windowResized() {
   // The hashview container is positioned at the bottom of #editorcontainerbox,
   // so the editor gets the remaining height of the box. Deriving it from the
   // window height instead breaks when the pad layout has other elements below
@@ -56,7 +56,6 @@ function attachResizeHandlers(resizeHandle: JQuery) {
     const newHeight = height - delta;
     target.css("height", `${newHeight}px`);
     lastY = newY;
-    windowResized();
   });
 
   $(document).on("mouseup", () => {
@@ -68,6 +67,7 @@ function attachResizeHandlers(resizeHandle: JQuery) {
 export function initResizer(resizeHandle: JQuery) {
   attachResizeHandlers(resizeHandle);
 
-  $(window).on("resize", windowResized);
-  setTimeout(windowResized, 100);
+  const observer = new ResizeObserver(windowResized);
+  observer.observe(document.getElementById("editorcontainerbox")!);
+  observer.observe(document.getElementById("hashview-container")!);
 }

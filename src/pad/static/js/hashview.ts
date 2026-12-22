@@ -10,7 +10,7 @@ import { createHashItemView } from "./hashitem";
 import { parse } from "./parser";
 import { query, escapeForText } from "./result";
 import { createToolbar, createCloseButton } from "./toolbar";
-import { initResizer, windowResized } from "./resizer";
+import { initResizer } from "./resizer";
 import { getHashQuery } from "./hash";
 import { getBasePath, parseKeyCombination, matchesKeyEvent } from "./util";
 
@@ -97,9 +97,6 @@ function toggleHashView() {
       .removeClass("hashview-collapsed")
       .addClass("hashview-expanded");
   }
-  setTimeout(() => {
-    windowResized();
-  }, 100);
 }
 
 function handleKeyboardShortcut(event: KeyboardEvent, source: string): boolean {
