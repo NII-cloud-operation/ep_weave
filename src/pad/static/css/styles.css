@@ -38,6 +38,11 @@
     flex-direction: column;
 }
 
+.mobile-layout.keyboard-open .hashview {
+    height: 30%;
+    max-height: 80%;
+}
+
 #hashview {
     flex: 1;
     min-height: 0;

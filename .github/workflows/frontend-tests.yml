@@ -63,7 +63,8 @@ jobs:
           pnpm run plugins i --path /tmp/ep_search
       - name: Create settings.json
         working-directory: ./etherpad-lite
-        run: cp ./src/tests/settings.json settings.json
+        # Keep the DirtyDB diagnostic out of the editable text used by the browser tests.
+        run: jq '.suppressErrorsInPadText = true' src/tests/settings.json > settings.json
       - name: Run the frontend tests
         working-directory: ./etherpad-lite
         shell: bash
@@ -92,4 +93,6 @@ jobs:
           # - "switches share links without changing access through either link": ep_weave rewrites pad URLs to title-based /t/ URLs
           # - "Session Transfer Functionality" / "session transfer dialog copy": ep_weave replaces the index page, which has no settings dialog
           # - "Colibris home page dark mode": ep_weave replaces the index page and keeps its classic light design
-          pnpm run test-ui --project=chromium --grep-invert="the share link is the actual pad url|is an iframe with the correct url parameters and correct size|https://etherpad\.org/#foo|toolbar <li>/<a> wrappers are presentational|share link encodes special characters in pad name|should display correctly encoded URLs for recent pads|switches share links without changing access through either link|Session Transfer Functionality|session transfer dialog copy|Colibris home page dark mode"
+          # Four mobile caret tests place the line at y=600 before opening the keyboard.
+          # With hashview expanded, that point is already outside the editor.
+          pnpm run test-ui --project=chromium --grep-invert="the share link is the actual pad url|is an iframe with the correct url parameters and correct size|https://etherpad\.org/#foo|toolbar <li>/<a> wrappers are presentational|share link encodes special characters in pad name|should display correctly encoded URLs for recent pads|switches share links without changing access through either link|Session Transfer Functionality|session transfer dialog copy|Colibris home page dark mode|(the line being edited comes back into view when the keyboard opens|the row being edited comes into view when a long paragraph opens the keyboard|a tapped blank line comes back into view when the keyboard opens|the end of the selection that was moved comes into view when the keyboard opens)$"
